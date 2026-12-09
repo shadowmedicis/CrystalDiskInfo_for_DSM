@@ -1,0 +1,12 @@
+[app]
+title = "CrystalDiskInfo"
+
+[notify]
+title = "CrystalDiskInfo"
+status_caution = "{0} : l'état de santé est passé à Prudence. {1}"
+status_bad = "{0} : l'état de santé est passé à Mauvais. {1}"
+life = "{0} : la durée de vie restante est passée de {1} % à {2} %."
+attribute = "{0} : l'attribut S.M.A.R.T. {1} s'est dégradé ({2} → {3})."
+temperature = "{0} : la température est de {1} °C (seuil d'alarme : {2} °C)."
+selftest_failed = "{0} : l'auto-test {1} a échoué."
+summary = "Résumé de l'état des disques : {0} en bon état, {1} à surveiller, {2} en mauvais état, {3} inconnu(s)."

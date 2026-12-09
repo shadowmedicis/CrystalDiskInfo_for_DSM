@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Local harness: stands in for the DSM desktop so the interface can be worked on
+     without a NAS. tools/dev_server.py serves this page and bridges api.cgi. -->
+<html><head><meta charset="utf-8"><title>CrystalDiskInfo for DSM — harness</title>
+<link rel="stylesheet" href="/src/style.css">
+<style>
+  body { margin:0; background:#dfe6ee; font-family:-apple-system, "Segoe UI", Arial, sans-serif; }
+  .fake-window { position:absolute; left:24px; top:24px; background:#fff; border-radius:8px; box-shadow:0 8px 30px rgba(20,40,70,.25); overflow:hidden; display:flex; flex-direction:column; }
+  .fake-title { height:44px; flex:none; display:flex; align-items:center; padding:0 16px; font-weight:600; border-bottom:1px solid #dfe5ec; }
+  .fake-body { position:relative; flex:1; }
+</style></head>
+<body><div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js"></script>
+<script>
+  window.CDI_DEV_BASE = '/';
+  window.SYNO = { namespace: function () {}, SDS: { App: {}, Session: { lang: new URLSearchParams(location.search).get('lang') || 'enu', SynoToken: '' } } };
+  Vue.component('v-app-instance', { template: '<div><slot/></div>' });
+  Vue.component('v-app-window', { props: ['width', 'height'], template: '<div class="fake-window" :style="{width: width+\'px\', height: (+height+44)+\'px\'}"><div class="fake-title">CrystalDiskInfo</div><div class="fake-body"><slot/></div></div>' });
+</script>
+<script src="/src/crystaldiskinfo.js"></script>
+<script>
+  var vm = new SYNO.SDS.App.CrystalDiskInfo.Instance().$mount('#app');
+  var p = new URLSearchParams(location.search);
+  if (p.get('view')) vm.view = p.get('view');
+  if (p.get('sel')) vm.selId = p.get('sel');
+  if (p.get('tab')) vm.tab = p.get('tab');
+</script></body></html>

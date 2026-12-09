@@ -1,0 +1,26 @@
+# CrystalDiskInfo for DSM: drive health monitoring.
+# DSM copies this unit to /usr/local/lib/systemd/system when the package is installed
+# and removes it when the package is removed; it starts and stops with the package.
+[Unit]
+Description=CrystalDiskInfo for DSM drive health monitoring
+After=pkgctl-crystaldiskinfo.service
+PartOf=pkgctl-crystaldiskinfo.service
+ConditionPathExists=/var/packages/crystaldiskinfo/target/bin/cdi
+
+[Service]
+Type=simple
+# Starts as root only to reach the drives. Before doing anything else the daemon becomes
+# the package's service account (sc-crystaldiskinfo) for good and keeps three capabilities:
+# CAP_SYS_RAWIO (ATA pass-through), CAP_SYS_ADMIN (NVMe admin commands) and
+# CAP_DAC_READ_SEARCH (open /dev nodes read-only). The bounding set below also covers
+# what that switch needs (chown of its files, setuid/setgid, dropping capabilities).
+ExecStart=/var/packages/crystaldiskinfo/target/bin/cdi daemon --var /var/packages/crystaldiskinfo/var
+Environment=CDI_ENABLED_FLAG=/var/packages/crystaldiskinfo/enabled
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_SETUID CAP_SETGID CAP_SETPCAP CAP_SYS_RAWIO CAP_SYS_ADMIN
+Nice=10
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=30
+
+[Install]
+WantedBy=pkgctl-crystaldiskinfo.service

@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+/build/
+/engine/build/
+# reference clones, fetched separately
+/upstream/
+/spksrc/
+# local only
+/.claude/
+/CrystalDiskInfo-DSM-icons/
+/docs/*.pdf

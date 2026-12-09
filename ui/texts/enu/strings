@@ -1,0 +1,12 @@
+[app]
+title = "CrystalDiskInfo"
+
+[notify]
+title = "CrystalDiskInfo"
+status_caution = "{0}: health status is now Caution. {1}"
+status_bad = "{0}: health status is now Bad. {1}"
+life = "{0}: remaining life dropped from {1} % to {2} %."
+attribute = "{0}: S.M.A.R.T. attribute {1} got worse ({2} → {3})."
+temperature = "{0}: temperature is {1} °C (alarm threshold: {2} °C)."
+selftest_failed = "{0}: the {1} self-test failed."
+summary = "Drive health summary: {0} good, {1} caution, {2} bad, {3} unknown."

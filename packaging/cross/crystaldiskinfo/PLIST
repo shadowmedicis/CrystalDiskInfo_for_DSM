@@ -1,0 +1,8 @@
+bin:bin/cdi
+bin:ui/api.cgi
+rsc:ui/crystaldiskinfo.js
+rsc:ui/style.css
+rsc:ui/lang
+rsc:ui/images
+rsc:ui/texts
+rsc:share/crystaldiskinfo

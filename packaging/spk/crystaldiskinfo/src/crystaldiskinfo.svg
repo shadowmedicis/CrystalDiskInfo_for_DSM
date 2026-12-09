@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a9bf4"/><stop offset="1" stop-color="#0b5cc0"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3ebf5"/>
+    </linearGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#c9d8ea"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="44" y="40" width="168" height="176" rx="22" fill="#08408a" opacity=".25" transform="translate(0 6)"/>
+  <rect x="44" y="40" width="168" height="176" rx="22" fill="url(#body)"/>
+  <circle cx="128" cy="108" r="52" fill="url(#disc)" stroke="#b7c9de" stroke-width="3"/>
+  <circle cx="128" cy="108" r="34" fill="none" stroke="#d7e2ef" stroke-width="2"/>
+  <circle cx="128" cy="108" r="11" fill="#8ea6c2"/>
+  <path d="M188 64 L150 100" stroke="#5f7693" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="188" cy="64" r="8" fill="#5f7693"/>
+  <rect x="60" y="174" width="136" height="26" rx="13" fill="#eaf2fc"/>
+  <polyline points="70,187 96,187 106,177 118,197 130,181 138,187 186,187" fill="none" stroke="#1f7ae0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="58" r="5" fill="#2fbf71"/>
+</svg>
